@@ -1,0 +1,36 @@
+import { Navigate, Route, Routes } from 'react-router-dom';
+import ProtectedRoute from './components/ProtectedRoute';
+import Layout from './components/Layout';
+import LoginPage from './pages/LoginPage';
+import DashboardPage from './pages/DashboardPage';
+import TropelsPage from './pages/TropelsPage';
+import SignalsFeedPage from './pages/SignalsFeedPage';
+import SignalDetailPage from './pages/SignalDetailPage';
+import SectorsPage from './pages/SectorsPage';
+import SectorStoryPage from './pages/SectorStoryPage';
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+
+      <Route
+        element={
+          <ProtectedRoute>
+            <Layout />
+          </ProtectedRoute>
+        }
+      >
+        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/tropels" element={<TropelsPage />} />
+        <Route path="/signals" element={<SignalsFeedPage />} />
+        <Route path="/signals/:id" element={<SignalDetailPage />} />
+        <Route path="/sectors" element={<SectorsPage />} />
+        <Route path="/sectors/:id/story" element={<SectorStoryPage />} />
+      </Route>
+
+      <Route path="/" element={<Navigate to="/dashboard" replace />} />
+      <Route path="*" element={<Navigate to="/dashboard" replace />} />
+    </Routes>
+  );
+}
