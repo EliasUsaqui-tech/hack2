@@ -61,7 +61,7 @@ export default function DashboardPage() {
               {SEVERITY_ORDER.map((sev) => (
                 <div key={sev} className={`rounded-lg px-3 py-2 ${SEVERITY_COLORS[sev]}`}>
                   <div className="text-xs uppercase tracking-wide opacity-80">{sev}</div>
-                  <div className="text-xl font-semibold">{data.signalsBySeverity[sev] ?? 0}</div>
+                  <div className="text-xl font-semibold">{data.signalsBySeverity?.[sev] ?? 0}</div>
                 </div>
               ))}
             </div>
