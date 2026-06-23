@@ -4,7 +4,8 @@ Consola operativa frontend para la hackathon TropelCare - Pizza Protocol.
 
 ## Integrantes
 
-- (rellenar)
+- Elias Alonso Usaqui Cabezas
+- Luciano Sanchez Goicochea
 
 ## Stack
 
